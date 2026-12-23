@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LM Flow ACM Presentado</title>
+  <style>
+:root{--navy:#142134;--navy2:#203b56;--gold:#b68f37;--ink:#273443;--muted:#6e7882;--line:#d9e0e6;--soft:#f5f7f9;--white:#fff;--danger:#9d2d2d;--green:#2f6d54}*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}.topbar{background:var(--navy);color:white;padding:18px max(22px,4vw);display:flex;align-items:center;justify-content:space-between;gap:20px;position:sticky;top:0;z-index:30}.brand{font-size:21px;font-weight:800;letter-spacing:.04em}.brand span{font-weight:400}.subtitle{font-size:12px;color:#cad5df;margin-top:2px}.top-actions,.actions,.card-head,.between,.report-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.top-actions{justify-content:flex-end}main{width:min(1180px,calc(100% - 24px));margin:22px auto 60px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 18px}.steps button{background:#dfe6ec;color:#385066}.steps button.active{background:var(--navy);color:white}.screen{animation:fade .15s ease}.section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin:22px 2px 14px}.section-head p{max-width:560px;color:var(--muted);margin:0}.eyebrow{font-size:11px;font-weight:800;color:var(--gold);letter-spacing:.15em}.section-head h1{margin:3px 0 0;font-size:27px;color:var(--navy)}h2{margin:0 0 8px;color:var(--navy);font-size:18px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px}.card.soft{background:#fbfcfd}.card-head{justify-content:space-between;align-items:start}.card-head p,.muted{color:var(--muted)}.card-head p{margin:3px 0 0}.grid{display:grid;gap:13px}.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.span-2{grid-column:span 2}.span-4{grid-column:1/-1}.field label{display:block;font-weight:700;font-size:12px;margin:0 0 5px;color:#33485d}.field small{display:block;color:var(--muted);font-size:11px;margin-top:4px}input,select,textarea{width:100%;border:1px solid #c8d2dc;border-radius:8px;background:white;color:var(--ink);padding:10px 11px;font:inherit}textarea{resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid #b8cadd;border-color:#6d8eaa}button,.button{border:0;border-radius:8px;padding:10px 15px;background:var(--navy2);color:white;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.secondary,.ghost{background:#e8eef3;color:#21415d}.ghost{background:rgba(255,255,255,.12);color:white}.danger{background:#f9e6e6;color:var(--danger)}.small{padding:7px 10px;font-size:12px}.right{justify-content:flex-end}.between{justify-content:space-between}.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:11px;margin-top:14px}.photo-tile{position:relative;background:#edf1f4;border-radius:10px;overflow:hidden;aspect-ratio:4/3}.photo-tile img{width:100%;height:100%;object-fit:cover}.photo-actions{position:absolute;left:7px;right:7px;bottom:7px;display:flex;gap:5px;justify-content:center}.photo-actions button{padding:5px 7px;font-size:11px;background:rgba(20,33,52,.87)}.comp-card{background:white;border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden}.comp-top{display:flex;align-items:center;gap:12px;background:#eef2f5;padding:9px 12px}.comp-number{font-weight:900;color:var(--navy);margin-right:auto}.check{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700}.check input{width:auto}.comp-body{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:15px}.comp-photo-wrap{display:flex;flex-direction:column;gap:8px}.comp-photo{width:150px;aspect-ratio:4/3;border-radius:9px;object-fit:cover;background:#e7ecef}.placeholder{display:grid;place-items:center;color:#83909b;font-size:12px}.extra-row{display:grid;grid-template-columns:1fr 150px 42px;gap:7px;margin:7px 0}.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:14px}.metric{background:white;border:1px solid var(--line);border-radius:12px;padding:14px}.metric span{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em}.metric strong{display:block;color:var(--navy);font-size:23px;margin-top:4px}.metric.primary{border-color:#d7c286;background:#fffbef}.metric.primary strong{color:#8a661d}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:#435a70;background:#f2f5f7;font-size:11px;text-transform:uppercase}.value-card{border-top:4px solid var(--gold)}.report-toolbar{justify-content:flex-end;margin-bottom:12px}.report-screen{background:#e8ecef;padding:16px;border-radius:14px}#report{max-width:900px;margin:auto;background:white;box-shadow:0 4px 28px rgba(14,31,45,.11)}.report-page{padding:42px 48px;min-height:1120px;position:relative;border-bottom:1px solid #e4e7e9}.report-cover{display:flex;flex-direction:column;justify-content:center}.report-kicker{color:var(--gold);font-weight:800;letter-spacing:.15em;font-size:12px}.report-title{font-size:42px;line-height:1.02;color:var(--navy);margin:16px 0 5px}.report-address{font-size:25px;color:#435465}.report-rule{height:5px;width:95px;background:var(--gold);margin:25px 0}.report-date{color:var(--muted)}.report-brand{position:absolute;bottom:42px;left:48px;color:var(--navy);font-weight:800}.report-page h2{font-size:25px;margin-bottom:15px}.report-page h3{color:var(--navy);margin:17px 0 8px}.report-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.report-stat{background:#f3f5f7;padding:12px;border-radius:7px}.report-stat span{display:block;color:#6c7884;font-size:10px;text-transform:uppercase}.report-stat b{font-size:17px;color:var(--navy)}.hero-photo{width:100%;height:380px;object-fit:cover;border-radius:8px;margin:8px 0 14px}.report-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.report-gallery img{width:100%;height:150px;object-fit:cover;border-radius:6px}.comp-report{display:grid;grid-template-columns:190px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid #dfe4e8;break-inside:avoid}.comp-report img{width:190px;height:140px;object-fit:cover;border-radius:7px;background:#edf1f4}.comp-report .no-photo{width:190px;height:140px;background:#edf1f4;display:grid;place-items:center;border-radius:7px;color:#8a949d}.comp-report h3{margin:0 0 4px}.comp-report a{color:#245c82;word-break:break-all}.value-hero{background:var(--navy);color:white;border-radius:10px;padding:25px;text-align:center;margin:18px 0}.value-hero span{font-size:12px;letter-spacing:.12em}.value-hero strong{display:block;font-size:45px;margin:5px}.value-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.value-pill{background:#f3f5f7;border-radius:8px;padding:13px;text-align:center}.value-pill small{display:block;color:#6e7882}.value-pill b{font-size:20px;color:var(--navy)}.bar-row{display:grid;grid-template-columns:170px 1fr 90px;gap:8px;align-items:center;margin:8px 0;font-size:12px}.bar-track{height:17px;background:#e9edf0;border-radius:4px;overflow:hidden}.bar-fill{height:100%;background:#587a94}.report-note{font-size:11px;color:#6e7882;margin-top:18px}.signature{margin-top:40px;border-top:1px solid #d7dce0;padding-top:14px;color:#52606d}.warning{background:#fff5d9;border-left:3px solid #b88a22;padding:10px 12px;margin:10px 0}.empty-state{text-align:center;padding:24px;color:var(--muted)}@keyframes fade{from{opacity:.4}to{opacity:1}}@media(max-width:820px){.topbar{position:static}.top-actions{width:100%;justify-content:flex-start}.topbar{align-items:flex-start;flex-direction:column}.steps{grid-template-columns:repeat(2,1fr)}.cols-4,.cols-2,.metrics{grid-template-columns:1fr 1fr}.span-4{grid-column:1/-1}.comp-body{grid-template-columns:1fr}.comp-photo{width:100%;max-width:260px}.report-screen{padding:0}.report-page{padding:28px 24px;min-height:auto}.report-grid{grid-template-columns:repeat(2,1fr)}.comp-report{grid-template-columns:1fr}.comp-report img,.comp-report .no-photo{width:100%;height:230px}.report-title{font-size:34px}}@media(max-width:520px){main{width:min(100% - 16px,1180px)}.cols-4,.cols-2,.metrics{grid-template-columns:1fr}.span-2,.span-4{grid-column:auto}.extra-row{grid-template-columns:1fr 110px 40px}.section-head{align-items:start;flex-direction:column;gap:8px}.bar-row{grid-template-columns:95px 1fr 72px}.value-row{grid-template-columns:1fr}.report-grid{grid-template-columns:1fr 1fr}}@media print{@page{size:A4;margin:0}.noprint,.steps,.topbar{display:none!important}body{background:white}.report-screen{padding:0;background:white}main{width:100%;margin:0}#report{box-shadow:none;max-width:none}.report-page{width:210mm;min-height:297mm;padding:18mm 16mm;border:0;page-break-after:always;break-after:page}.report-page:last-child{page-break-after:auto}.hero-photo{height:95mm}.report-gallery img{height:42mm}.comp-report{break-inside:avoid;page-break-inside:avoid}.comp-report img,.comp-report .no-photo{height:38mm}.report-cover{justify-content:center}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+</style>
+</head>
+<body>
+<header class="topbar noprint">
+  <div>
+    <div class="brand">LM FLOW <span>ACM</span></div>
+    <div class="subtitle">ACM presentado · carga, comparación y generación de informe</div>
+  </div>
+  <div class="top-actions">
+    <button class="ghost" id="newProject">Nuevo</button>
+    <button class="ghost" id="saveProject">Guardar proyecto</button>
+    <label class="button ghost" for="loadProject">Abrir proyecto</label>
+    <input id="loadProject" type="file" accept="application/json" hidden>
+  </div>
+</header>
+
+<main>
+  <nav class="steps noprint" aria-label="Pasos del ACM">
+    <button data-step="1" class="active">1 · Propiedad</button>
+    <button data-step="2">2 · Comparables</button>
+    <button data-step="3">3 · Valor</button>
+    <button data-step="4">4 · Informe</button>
+  </nav>
+
+  <section id="step1" class="screen">
+    <div class="section-head">
+      <div><span class="eyebrow">PASO 1</span><h1>Propiedad a tasar</h1></div>
+      <p>Cargá los datos que conocés. Los campos se pueden corregir antes de generar el ACM.</p>
+    </div>
+    <div class="card">
+      <div class="grid cols-4">
+        <div class="field span-2"><label>Dirección *</label><input data-subject="address" placeholder="Ej. Colón 2068"></div>
+        <div class="field"><label>Ciudad</label><input data-subject="city" value="Rosario"></div>
+        <div class="field"><label>Barrio / zona</label><input data-subject="neighborhood" placeholder="Abasto, Centro, Refinería..."></div>
+        <div class="field"><label>Tipología</label><select data-subject="type"><option>Casa</option><option>Departamento</option><option>PH / Pasillo</option><option>Terreno</option><option>Local comercial</option><option>Galpón / Industrial</option><option>Oficina</option><option>Otro</option></select></div>
+        <div class="field"><label>Dormitorios</label><input data-subject="bedrooms" type="number" min="0"></div>
+        <div class="field"><label>Baños</label><input data-subject="bathrooms" type="number" min="0"></div>
+        <div class="field"><label>Estado</label><select data-subject="condition"><option value="">Sin informar</option><option>Excelente</option><option>Muy bueno</option><option>Bueno</option><option>A reciclar</option><option>En construcción</option></select></div>
+        <div class="field"><label>m² cubiertos *</label><input data-subject="covered" type="number" min="0" step="0.01"></div>
+        <div class="field"><label>m² semicubiertos</label><input data-subject="semi" type="number" min="0" step="0.01"></div>
+        <div class="field"><label>m² totales</label><input data-subject="total" type="number" min="0" step="0.01"></div>
+        <div class="field"><label>m² terreno</label><input data-subject="land" type="number" min="0" step="0.01"></div>
+        <div class="field"><label>Frente (m)</label><input data-subject="front" type="number" min="0" step="0.01"></div>
+        <div class="field"><label>Fondo (m)</label><input data-subject="depth" type="number" min="0" step="0.01"></div>
+        <div class="field"><label>Antigüedad</label><input data-subject="age" placeholder="Ej. 35 años"></div>
+        <div class="field"><label>Cochera</label><select data-subject="garage"><option>No</option><option>Sí</option><option>Opcional</option></select></div>
+        <div class="field span-4"><label>Descripción de la propiedad</label><textarea data-subject="description" rows="5" placeholder="Distribución, características, patios, balcones, local comercial, calidad constructiva, etc."></textarea></div>
+        <div class="field span-4"><label>Observaciones para la tasación</label><textarea data-subject="notes" rows="3" placeholder="Particularidades que afecten el valor: interno de pasillo, esquina, vista, estado, subdivisión, servidumbres, etc."></textarea></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div><h2>Fotos y planos</h2><p>La primera foto se utiliza como imagen principal. Podés reordenarlas.</p></div><label class="button" for="subjectPhotos">Agregar fotos</label></div>
+      <input id="subjectPhotos" type="file" accept="image/*" multiple hidden>
+      <div id="subjectGallery" class="gallery"></div>
+    </div>
+    <div class="actions right"><button data-next="2">Continuar a comparables →</button></div>
+  </section>
+
+  <section id="step2" class="screen" hidden>
+    <div class="section-head"><div><span class="eyebrow">PASO 2</span><h1>Propiedades comparables</h1></div><p>Podés cargar publicaciones con link o referencias directas sin link.</p></div>
+    <div class="card soft">
+      <div class="card-head"><div><h2>Comparables del ACM</h2><p>Precio y m² cubiertos permiten calcular automáticamente el USD/m².</p></div><button id="addComparable">+ Agregar comparable</button></div>
+      <div id="comparables"></div>
+    </div>
+    <div class="actions between"><button class="secondary" data-back="1">← Volver</button><button data-next="3">Revisar valor →</button></div>
+  </section>
+
+  <section id="step3" class="screen" hidden>
+    <div class="section-head"><div><span class="eyebrow">PASO 3</span><h1>Análisis y valor</h1></div><p>La fórmula sirve como guía. El valor técnico final queda editable.</p></div>
+    <div id="stats" class="metrics"></div>
+    <div class="card">
+      <h2>Metodología de comparación</h2>
+      <p class="muted">Cada comparable parte de su precio publicado dividido por m² cubiertos. Podés aplicar una corrección porcentual y una ponderación según su semejanza con la propiedad a tasar. El resultado ponderado se aplica a los m² cubiertos del inmueble sujeto. Los precios publicados no equivalen necesariamente a precios de cierre.</p>
+      <div class="table-wrap"><table><thead><tr><th>Comparable</th><th>USD/m²</th><th>Ajuste</th><th>Ponderación</th><th>USD/m² ajustado</th></tr></thead><tbody id="methodRows"></tbody></table></div>
+    </div>
+    <div class="grid cols-2">
+      <div class="card">
+        <h2>Ajustes del inmueble</h2>
+        <div class="field"><label>Ajuste general del sujeto (%)</label><input id="subjectAdjustment" type="number" step="0.1" value="0"><small>Ej.: -10 por condición inferior o +5 por ubicación/mejoras superiores.</small></div>
+        <div class="field"><label>Rango de negociación ± (%)</label><input id="rangePct" type="number" min="0" step="0.5" value="7.5"></div>
+        <div class="field"><label>Margen sugerido de publicación (%)</label><input id="publicationPct" type="number" min="0" step="0.5" value="6"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h2>Ajustes adicionales</h2><p>Cochera, demolición, mejoras, etc.</p></div><button class="secondary" id="addExtra">+ Agregar</button></div>
+        <div id="extras"></div>
+      </div>
+    </div>
+    <div class="card value-card">
+      <div class="grid cols-4">
+        <div class="field"><label>Valor calculado</label><input id="calculatedValue" readonly></div>
+        <div class="field"><label>Valor técnico final *</label><input id="finalValue" type="number" min="0" step="1000"><small>Editable: es el valor que aparecerá en el informe.</small></div>
+        <div class="field"><label>Desde</label><input id="rangeLow" type="number" min="0" step="1000"></div>
+        <div class="field"><label>Hasta</label><input id="rangeHigh" type="number" min="0" step="1000"></div>
+        <div class="field span-2"><label>Publicación sugerida</label><input id="publicationValue" type="number" min="0" step="1000"></div>
+        <div class="field span-2"><label>Fecha del análisis</label><input id="analysisDate" type="date"></div>
+        <div class="field span-4"><label>Conclusión / fundamento profesional</label><textarea id="conclusion" rows="5" placeholder="Explicá por qué se adopta este valor y qué comparables pesan más."></textarea></div>
+      </div>
+    </div>
+    <div class="actions between"><button class="secondary" data-back="2">← Volver</button><button id="buildReport">Generar informe →</button></div>
+  </section>
+
+  <section id="step4" class="screen report-screen" hidden>
+    <div class="noprint report-toolbar">
+      <button class="secondary" data-back="3">← Editar valor</button>
+      <button id="editProperty">Editar propiedad</button>
+      <button id="printPdf">PDF presentado</button>
+      <button id="exportWord">Word editable</button>
+      <button id="saveProject2" class="secondary">Guardar proyecto</button>
+    </div>
+    <article id="report"></article>
+  </section>
+</main>
+
+<template id="comparableTemplate">
+  <div class="comp-card">
+    <div class="comp-top">
+      <div class="comp-number"></div>
+      <label class="check"><input type="checkbox" data-comp="enabled" checked> Incluir en cálculo</label>
+      <button class="danger remove-comp" type="button">Eliminar</button>
+    </div>
+    <div class="comp-body">
+      <div class="comp-photo-wrap">
+        <div class="comp-photo placeholder">Sin foto</div>
+        <label class="button secondary small">Agregar foto<input type="file" accept="image/*" data-photo hidden></label>
+      </div>
+      <div class="grid cols-4 comp-fields">
+        <div class="field span-2"><label>Dirección / referencia *</label><input data-comp="address" placeholder="Ej. Riobamba 1514"></div>
+        <div class="field span-2"><label>Link de publicación</label><input data-comp="link" type="url" placeholder="https://..."></div>
+        <div class="field"><label>Tipología</label><input data-comp="type" placeholder="Casa / PH / Depto"></div>
+        <div class="field"><label>Estado publicación</label><select data-comp="status"><option>Publicado</option><option>Reservado</option><option>Vendido</option><option>Referencia directa</option></select></div>
+        <div class="field"><label>Precio USD *</label><input data-comp="price" type="number" min="0" step="1000"></div>
+        <div class="field"><label>m² cubiertos *</label><input data-comp="covered" type="number" min="0" step="0.01"></div>
+        <div class="field"><label>m² totales</label><input data-comp="total" type="number" min="0" step="0.01"></div>
+        <div class="field"><label>m² terreno</label><input data-comp="land" type="number" min="0" step="0.01"></div>
+        <div class="field"><label>Dormitorios</label><input data-comp="bedrooms" type="number" min="0"></div>
+        <div class="field"><label>Baños</label><input data-comp="bathrooms" type="number" min="0"></div>
+        <div class="field"><label>Ajuste (%)</label><input data-comp="adjustment" type="number" step="0.5" value="0"></div>
+        <div class="field"><label>Ponderación</label><select data-comp="weight"><option value="1">Alta</option><option value="0.65" selected>Media</option><option value="0.35">Baja</option></select></div>
+        <div class="field span-4"><label>Observaciones</label><textarea data-comp="notes" rows="2" placeholder="Diferencias de estado, ubicación, cochera, patio, antigüedad, etc."></textarea></div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template id="extraTemplate">
+  <div class="extra-row">
+    <input data-extra="label" placeholder="Concepto (ej. cochera)">
+    <input data-extra="amount" type="number" step="500" placeholder="USD (puede ser negativo)">
+    <button type="button" class="danger remove-extra">×</button>
+  </div>
+</template>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(Number(n)||0).replace('US$','USD');
+const dec=(n,d=0)=>new Intl.NumberFormat('es-AR',{maximumFractionDigits:d,minimumFractionDigits:d}).format(Number(n)||0);
+const today=()=>new Date().toISOString().slice(0,10);
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
+const esc=s=>String(s??'').replace(/[&<>'"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[m]));
+const num=v=>{let n=Number(v);return Number.isFinite(n)?n:0};
+const median=a=>{let x=[...a].sort((a,b)=>a-b);if(!x.length)return 0;let m=Math.floor(x.length/2);return x.length%2?x[m]:(x[m-1]+x[m])/2};
+
+function freshState(){return {subject:{address:'',city:'Rosario',neighborhood:'',type:'Casa',bedrooms:'',bathrooms:'',condition:'',covered:'',semi:'',total:'',land:'',front:'',depth:'',age:'',garage:'No',description:'',notes:'',photos:[]},comparables:[],extras:[],analysis:{subjectAdjustment:0,rangePct:7.5,publicationPct:6,finalValue:'',rangeLow:'',rangeHigh:'',publicationValue:'',analysisDate:today(),conclusion:'',manualFinal:false,manualRange:false,manualPublication:false},meta:{brand:'LM FLOW ACM',version:1}}}
+let state=freshState();
+let currentStep=1;
+
+function setStep(n){currentStep=n;$$('.screen').forEach(x=>x.hidden=x.id!==`step${n}`);$$('.steps button').forEach(b=>b.classList.toggle('active',Number(b.dataset.step)===n));window.scrollTo({top:0,behavior:'smooth'});if(n===3)refreshAnalysis();if(n===4)renderReport();}
+$$('[data-step]').forEach(b=>b.onclick=()=>setStep(Number(b.dataset.step)));$$('[data-next]').forEach(b=>b.onclick=()=>setStep(Number(b.dataset.next)));$$('[data-back]').forEach(b=>b.onclick=()=>setStep(Number(b.dataset.back)));
+
+function bindSubject(){ $$('[data-subject]').forEach(el=>{let k=el.dataset.subject;if(state.subject[k]!==undefined)el.value=state.subject[k];el.oninput=()=>{state.subject[k]=el.value;saveLight()}})}
+
+async function fileToData(file,max=1600,quality=.82){return new Promise((resolve,reject)=>{let fr=new FileReader();fr.onerror=reject;fr.onload=()=>{let im=new Image();im.onload=()=>{let s=Math.min(1,max/Math.max(im.width,im.height));let c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',quality))};im.onerror=reject;im.src=fr.result};fr.readAsDataURL(file)})}
+$('#subjectPhotos').onchange=async e=>{for(const f of [...e.target.files].slice(0,20)){try{state.subject.photos.push({id:uid(),name:f.name,data:await fileToData(f)})}catch{}}e.target.value='';renderSubjectGallery();saveLight()};
+function renderSubjectGallery(){let g=$('#subjectGallery');if(!state.subject.photos.length){g.innerHTML='<div class="empty-state">Todavía no agregaste fotos o planos.</div>';return}g.innerHTML=state.subject.photos.map((p,i)=>`<div class="photo-tile"><img src="${p.data}" alt="Foto ${i+1}"><div class="photo-actions"><button data-move="-1" data-i="${i}" ${i===0?'disabled':''}>←</button><button data-move="1" data-i="${i}" ${i===state.subject.photos.length-1?'disabled':''}>→</button><button data-delphoto="${i}">Eliminar</button></div></div>`).join('');g.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{let i=+b.dataset.i,j=i+(+b.dataset.move);[state.subject.photos[i],state.subject.photos[j]]=[state.subject.photos[j],state.subject.photos[i]];renderSubjectGallery()});g.querySelectorAll('[data-delphoto]').forEach(b=>b.onclick=()=>{state.subject.photos.splice(+b.dataset.delphoto,1);renderSubjectGallery()})}
+
+function addComparable(data={}){state.comparables.push({id:uid(),enabled:true,address:'',link:'',type:'',status:'Publicado',price:'',covered:'',total:'',land:'',bedrooms:'',bathrooms:'',adjustment:0,weight:.65,notes:'',photo:'',...data});renderComparables();saveLight()}
+$('#addComparable').onclick=()=>addComparable();
+function renderComparables(){let host=$('#comparables');if(!state.comparables.length){host.innerHTML='<div class="empty-state">Agregá al menos 2 o 3 comparables. Podés usar referencias sin link.</div>';return}host.innerHTML='';state.comparables.forEach((c,i)=>{let node=$('#comparableTemplate').content.firstElementChild.cloneNode(true);node.dataset.id=c.id;node.querySelector('.comp-number').textContent=`Comparable ${i+1}`;let photo=node.querySelector('.comp-photo');if(c.photo){photo.outerHTML=`<img class="comp-photo" src="${c.photo}" alt="Comparable ${i+1}">`}$$( '[data-comp]' ).forEach(()=>{});node.querySelectorAll('[data-comp]').forEach(el=>{let k=el.dataset.comp;if(el.type==='checkbox')el.checked=!!c[k];else el.value=c[k]??'';el.oninput=()=>{c[k]=el.type==='checkbox'?el.checked:el.value;saveLight()}});node.querySelector('[data-photo]').onchange=async e=>{let f=e.target.files[0];if(f){c.photo=await fileToData(f,1200,.8);renderComparables()}};node.querySelector('.remove-comp').onclick=()=>{state.comparables=state.comparables.filter(x=>x.id!==c.id);renderComparables();saveLight()};host.append(node)})}
+
+function addExtra(data={}){state.extras.push({id:uid(),label:'',amount:'',...data});renderExtras();refreshAnalysis()}
+$('#addExtra').onclick=()=>addExtra();
+function renderExtras(){let host=$('#extras');if(!state.extras.length){host.innerHTML='<div class="empty-state">Sin ajustes adicionales.</div>';return}host.innerHTML='';state.extras.forEach(x=>{let n=$('#extraTemplate').content.firstElementChild.cloneNode(true);n.querySelectorAll('[data-extra]').forEach(el=>{let k=el.dataset.extra;el.value=x[k]??'';el.oninput=()=>{x[k]=el.value;refreshAnalysis()}});n.querySelector('.remove-extra').onclick=()=>{state.extras=state.extras.filter(e=>e.id!==x.id);renderExtras();refreshAnalysis()};host.append(n)})}
+
+function validComparables(){return state.comparables.filter(c=>c.enabled&&num(c.price)>0&&num(c.covered)>0)}
+function calc(){let cs=validComparables();let units=cs.map(c=>num(c.price)/num(c.covered));let adjusted=cs.map(c=>(num(c.price)/num(c.covered))*(1+num(c.adjustment)/100));let weights=cs.map(c=>Math.max(.01,num(c.weight)||.65));let weighted=adjusted.length?adjusted.reduce((s,v,i)=>s+v*weights[i],0)/weights.reduce((a,b)=>a+b,0):0;let avg=units.length?units.reduce((a,b)=>a+b,0)/units.length:0;let med=median(units);let extra=state.extras.reduce((s,x)=>s+num(x.amount),0);let base=weighted*num(state.subject.covered);let calculated=base*(1+num(state.analysis.subjectAdjustment)/100)+extra;return{cs,units,adjusted,weights,weighted,avg,med,extra,base,calculated}}
+function syncAnalysisInputs(){let map={subjectAdjustment:'subjectAdjustment',rangePct:'rangePct',publicationPct:'publicationPct',finalValue:'finalValue',rangeLow:'rangeLow',rangeHigh:'rangeHigh',publicationValue:'publicationValue',analysisDate:'analysisDate',conclusion:'conclusion'};for(const [id,k] of Object.entries(map)){let el=$('#'+id);if(el)el.value=state.analysis[k]??''}}
+function refreshAnalysis(){syncAnalysisInputs();let c=calc();let calcRounded=Math.round(c.calculated/1000)*1000;if(!state.analysis.manualFinal||!num(state.analysis.finalValue))state.analysis.finalValue=calcRounded||'';let final=num(state.analysis.finalValue);let rp=num(state.analysis.rangePct);if(!state.analysis.manualRange){state.analysis.rangeLow=final?Math.round(final*(1-rp/100)/1000)*1000:'';state.analysis.rangeHigh=final?Math.round(final*(1+rp/100)/1000)*1000:''}if(!state.analysis.manualPublication){state.analysis.publicationValue=final?Math.round(final*(1+num(state.analysis.publicationPct)/100)/1000)*1000:''}
+$('#calculatedValue').value=c.calculated?money(Math.round(c.calculated)):'Sin datos';$('#finalValue').value=state.analysis.finalValue;$('#rangeLow').value=state.analysis.rangeLow;$('#rangeHigh').value=state.analysis.rangeHigh;$('#publicationValue').value=state.analysis.publicationValue;
+$('#stats').innerHTML=[['Comparables',c.cs.length],['Promedio USD/m²',c.avg?money(c.avg):'—'],['Mediana USD/m²',c.med?money(c.med):'—'],['Ponderado USD/m²',c.weighted?money(c.weighted):'—'],['Valor calculado',c.calculated?money(c.calculated):'—']].map((x,i)=>`<div class="metric ${i===4?'primary':''}"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join('');
+$('#methodRows').innerHTML=c.cs.map((x,i)=>`<tr><td>${esc(x.address||`Comparable ${i+1}`)}</td><td>${money(c.units[i])}</td><td>${num(x.adjustment)>0?'+':''}${dec(num(x.adjustment),1)}%</td><td>${x.weight==1?'Alta':x.weight==.35?'Baja':'Media'}</td><td><b>${money(c.adjusted[i])}</b></td></tr>`).join('')||'<tr><td colspan="5">Faltan comparables con precio y m² cubiertos.</td></tr>';
+saveLight()}
+['subjectAdjustment','rangePct','publicationPct'].forEach(id=>$('#'+id).oninput=e=>{state.analysis[id]=e.target.value;if(id==='rangePct')state.analysis.manualRange=false;if(id==='publicationPct')state.analysis.manualPublication=false;refreshAnalysis()});
+$('#finalValue').oninput=e=>{state.analysis.finalValue=e.target.value;state.analysis.manualFinal=true;state.analysis.manualRange=false;state.analysis.manualPublication=false;refreshAnalysis()};
+$('#rangeLow').oninput=e=>{state.analysis.rangeLow=e.target.value;state.analysis.manualRange=true;saveLight()};$('#rangeHigh').oninput=e=>{state.analysis.rangeHigh=e.target.value;state.analysis.manualRange=true;saveLight()};$('#publicationValue').oninput=e=>{state.analysis.publicationValue=e.target.value;state.analysis.manualPublication=true;saveLight()};$('#analysisDate').oninput=e=>{state.analysis.analysisDate=e.target.value;saveLight()};$('#conclusion').oninput=e=>{state.analysis.conclusion=e.target.value;saveLight()};
+
+function fmtDate(v){if(!v)return'';let [y,m,d]=v.split('-');return`${d}/${m}/${y}`}
+function subjectStats(){let s=state.subject;return [['Tipología',s.type],['Dormitorios',s.bedrooms||'—'],['Baños',s.bathrooms||'—'],['Cubiertos',s.covered?`${dec(s.covered,0)} m²`:'—'],['Totales',s.total?`${dec(s.total,0)} m²`:'—'],['Terreno',s.land?`${dec(s.land,0)} m²`:'—'],['Estado',s.condition||'—'],['Cochera',s.garage||'—']]}
+function reportCharts(c){let max=Math.max(...c.adjusted,1);return c.cs.map((x,i)=>`<div class="bar-row"><span>${esc(x.address||`Comp. ${i+1}`)}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,c.adjusted[i]/max*100)}%"></div></div><b>${money(c.adjusted[i])}</b></div>`).join('')}
+function reportComparable(x,i){let unit=num(x.price)/num(x.covered),adj=unit*(1+num(x.adjustment)/100);return `<div class="comp-report">${x.photo?`<img src="${x.photo}" alt="${esc(x.address)}">`:'<div class="no-photo">Sin foto</div>'}<div><h3>${i+1}. ${esc(x.address||'Comparable')}</h3><p><b>${money(x.price)}</b> · ${dec(x.covered,0)} m² cubiertos · <b>${money(unit)}/m²</b></p><p>${esc(x.type||'')} ${x.bedrooms?`· ${esc(x.bedrooms)} dorm.`:''} ${x.bathrooms?`· ${esc(x.bathrooms)} baños`:''} ${x.land?`· ${dec(x.land,0)} m² terreno`:''}</p><p>Ajuste aplicado: ${num(x.adjustment)>0?'+':''}${dec(num(x.adjustment),1)}% · USD/m² ajustado: <b>${money(adj)}</b> · ponderación ${x.weight==1?'alta':x.weight==.35?'baja':'media'}.</p>${x.notes?`<p>${esc(x.notes)}</p>`:''}${x.link?`<p><a href="${esc(x.link)}">Abrir publicación</a></p>`:`<p class="report-note">Referencia directa / sin publicación enlazada.</p>`}</div></div>`}
+function renderReport(){let s=state.subject,c=calc(),final=num(state.analysis.finalValue),low=num(state.analysis.rangeLow),high=num(state.analysis.rangeHigh),pub=num(state.analysis.publicationValue);let mainPhoto=s.photos[0]?.data||'';let more=s.photos.slice(1,7);let conclusion=state.analysis.conclusion||`Considerando la ubicación, tipología, superficie, estado informado y las referencias seleccionadas, se adopta un valor técnico central de ${money(final)}. El rango sugerido contempla un margen razonable de negociación y debe revisarse si cambian las condiciones de mercado o la información física/legal del inmueble.`;let extras=state.extras.filter(x=>x.label||num(x.amount));let report=$('#report');report.innerHTML=`
+<section class="report-page report-cover"><span class="report-kicker">ANÁLISIS COMPARATIVO DE MERCADO</span><h1 class="report-title">ACM PRESENTADO</h1><div class="report-address">${esc(s.address||'Dirección a completar')}</div><div class="report-rule"></div><p>${esc(s.city||'Rosario')}${s.neighborhood?` · ${esc(s.neighborhood)}`:''}</p><p class="report-date">Fecha de análisis: ${fmtDate(state.analysis.analysisDate)}</p><div class="report-brand">${esc(state.meta.brand)}</div></section>
+<section class="report-page"><h2>Propiedad analizada</h2>${mainPhoto?`<img class="hero-photo" src="${mainPhoto}" alt="Propiedad analizada">`:'<div class="warning">No se incorporó una foto principal.</div>'}<div class="report-grid">${subjectStats().map(x=>`<div class="report-stat"><span>${x[0]}</span><b>${esc(x[1])}</b></div>`).join('')}</div>${s.description?`<h3>Descripción</h3><p>${esc(s.description).replace(/\n/g,'<br>')}</p>`:''}${s.notes?`<h3>Observaciones de tasación</h3><p>${esc(s.notes).replace(/\n/g,'<br>')}</p>`:''}${more.length?`<h3>Registro fotográfico</h3><div class="report-gallery">${more.map(p=>`<img src="${p.data}" alt="Foto">`).join('')}</div>`:''}</section>
+<section class="report-page"><h2>Metodología de comparación</h2><p>El análisis se construye a partir de propiedades comparables seleccionadas por tipología, ubicación, superficie y características. Para cada referencia se obtiene un valor unitario a partir del precio informado y los m² cubiertos. Cuando corresponde, se aplica un ajuste porcentual y una ponderación según el grado de semejanza con el inmueble a tasar.</p><p>Los valores de oferta constituyen referencias de mercado y no equivalen necesariamente a precios efectivos de cierre. El resultado matemático se utiliza como guía y se complementa con criterio profesional.</p><div class="report-grid"><div class="report-stat"><span>Comparables utilizados</span><b>${c.cs.length}</b></div><div class="report-stat"><span>Promedio</span><b>${c.avg?money(c.avg):'—'}/m²</b></div><div class="report-stat"><span>Mediana</span><b>${c.med?money(c.med):'—'}/m²</b></div><div class="report-stat"><span>Ponderado ajustado</span><b>${c.weighted?money(c.weighted):'—'}/m²</b></div></div><h3>Comparación de USD/m² ajustado</h3>${reportCharts(c)}</section>
+<section class="report-page"><h2>Resumen comparativo</h2><div class="table-wrap"><table><thead><tr><th>Propiedad</th><th>Precio</th><th>Cubiertos</th><th>Terreno</th><th>USD/m²</th><th>Ajuste</th><th>Peso</th></tr></thead><tbody>${c.cs.map(x=>`<tr><td>${esc(x.address)}</td><td>${money(x.price)}</td><td>${dec(x.covered,0)} m²</td><td>${x.land?dec(x.land,0)+' m²':'—'}</td><td>${money(num(x.price)/num(x.covered))}</td><td>${num(x.adjustment)>0?'+':''}${dec(x.adjustment,1)}%</td><td>${x.weight==1?'Alta':x.weight==.35?'Baja':'Media'}</td></tr>`).join('')}</tbody></table></div>${extras.length?`<h3>Ajustes adicionales</h3><table><tbody>${extras.map(x=>`<tr><td>${esc(x.label||'Ajuste')}</td><td><b>${num(x.amount)>=0?'+':''}${money(x.amount)}</b></td></tr>`).join('')}</tbody></table>`:''}<p class="report-note">Base: ${dec(s.covered,0)} m² cubiertos del inmueble sujeto. Ajuste general del sujeto: ${num(state.analysis.subjectAdjustment)>0?'+':''}${dec(state.analysis.subjectAdjustment,1)}%. Valor calculado previo a criterio profesional: ${money(c.calculated)}.</p></section>
+<section class="report-page"><h2>Fichas comparables</h2>${c.cs.map(reportComparable).join('')}</section>
+<section class="report-page"><h2>Conclusión de valor</h2><div class="value-hero"><span>VALOR TÉCNICO CENTRAL</span><strong>${money(final)}</strong>${s.covered?`<small>Equivalencia aproximada: ${money(final/num(s.covered))}/m² cubierto</small>`:''}</div><div class="value-row"><div class="value-pill"><small>Rango inferior</small><b>${money(low)}</b></div><div class="value-pill"><small>Rango superior</small><b>${money(high)}</b></div><div class="value-pill"><small>Publicación sugerida</small><b>${money(pub)}</b></div></div><h3>Fundamento profesional</h3><p>${esc(conclusion).replace(/\n/g,'<br>')}</p><div class="signature"><b>${esc(state.meta.brand)}</b><br><span>Análisis comparativo de mercado · ${fmtDate(state.analysis.analysisDate)}</span></div><p class="report-note">Informe de opinión de valor comercial. No reemplaza mensura, estudio de títulos, certificado urbanístico, informe estructural, ambiental ni tasación oficial exigida por una entidad financiera u organismo público.</p></section>`}
+
+$('#buildReport').onclick=()=>{if(!state.subject.address.trim())return alert('Ingresá la dirección de la propiedad a tasar.');if(num(state.subject.covered)<=0)return alert('Ingresá los m² cubiertos de la propiedad.');if(validComparables().length<1)return alert('Cargá al menos un comparable con precio y m² cubiertos.');refreshAnalysis();setStep(4)};$('#editProperty').onclick=()=>setStep(1);$('#printPdf').onclick=()=>{renderReport();setTimeout(()=>window.print(),100)};
+function download(name,blob){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function projectName(ext){let base=(state.subject.address||'ACM').replace(/[^a-z0-9áéíóúñ]+/gi,'_').replace(/^_|_$/g,'');return `ACM_${base||'Proyecto'}.${ext}`}
+function saveProject(){let raw=JSON.stringify(state);download(projectName('json'),new Blob([raw],{type:'application/json'}))}
+$('#saveProject').onclick=saveProject;$('#saveProject2').onclick=saveProject;
+$('#loadProject').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text());if(!obj.subject||!Array.isArray(obj.comparables))throw Error('Formato inválido');state={...freshState(),...obj,subject:{...freshState().subject,...obj.subject},analysis:{...freshState().analysis,...obj.analysis}};hydrate();setStep(1)}catch(err){alert('No se pudo abrir el proyecto: '+err.message)}e.target.value=''};
+$('#newProject').onclick=()=>{if(confirm('¿Crear un ACM nuevo? Se limpiará el proyecto actual en pantalla.')){state=freshState();hydrate();setStep(1)}};
+function exportWord(){renderReport();let css=[...document.styleSheets].map(s=>{try{return[...s.cssRules].map(r=>r.cssText).join('\n')}catch{return''}}).join('\n');let html=`<!doctype html><html><head><meta charset="utf-8"><style>${css}\n.report-page{min-height:auto!important;page-break-after:always}.noprint{display:none!important}body{background:white}#report{box-shadow:none}</style></head><body><div id="report">${$('#report').innerHTML}</div></body></html>`;download(projectName('doc'),new Blob(['\ufeff',html],{type:'application/msword'}))}
+$('#exportWord').onclick=exportWord;
+
+function saveLight(){try{let clone=structuredClone(state);clone.subject.photos=[];clone.comparables.forEach(c=>c.photo='');localStorage.setItem('lmAcmPresentedDraft',JSON.stringify(clone))}catch{}}
+function loadLight(){try{let x=JSON.parse(localStorage.getItem('lmAcmPresentedDraft'));if(x?.subject)state={...freshState(),...x,subject:{...freshState().subject,...x.subject},analysis:{...freshState().analysis,...x.analysis}}}catch{}}
+function hydrate(){bindSubject();renderSubjectGallery();renderComparables();renderExtras();syncAnalysisInputs()}
+
+loadLight();hydrate();if(!state.comparables.length){addComparable();addComparable()}syncAnalysisInputs();
+
+</script>
+</body>
+</html>
