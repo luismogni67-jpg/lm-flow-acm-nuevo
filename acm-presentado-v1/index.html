@@ -66,9 +66,22 @@
   </section>
 
   <section id="step2" class="screen" hidden>
-    <div class="section-head"><div><span class="eyebrow">PASO 2</span><h1>Propiedades comparables</h1></div><p>Podés cargar publicaciones con link o referencias directas sin link.</p></div>
+    <div class="section-head"><div><span class="eyebrow">PASO 2</span><h1>Propiedades comparables</h1></div><p>Pegá solamente los links. La aplicación lee automáticamente los datos disponibles de cada publicación.</p></div>
     <div class="card soft">
-      <div class="card-head"><div><h2>Comparables del ACM</h2><p>Precio y m² cubiertos permiten calcular automáticamente el USD/m².</p></div><button id="addComparable">+ Agregar comparable</button></div>
+      <div class="card-head"><div><h2>Cargar comparables por link</h2><p>Podés pegar uno o varios enlaces, uno por línea. No hay límite de 2 comparables.</p></div></div>
+      <div class="field">
+        <label>Links de publicaciones</label>
+        <textarea id="comparableLinks" rows="5" placeholder="https://ficha.info/p/...&#10;https://www.remax.com.ar/listings/...&#10;https://www.zonaprop.com.ar/..."></textarea>
+        <small>Admite ficha.info, RE/MAX, Zonaprop y Argenprop. También puede leer otros portales compatibles que expongan datos públicos.</small>
+      </div>
+      <div class="actions">
+        <button id="importComparableLinks">Cargar comparables automáticamente</button>
+        <button id="clearComparableLinks" class="secondary" type="button">Limpiar links</button>
+      </div>
+      <p id="linkImportStatus" class="muted" aria-live="polite"></p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div><h2>Comparables incorporados</h2><p>Los datos se completan desde la publicación. Podés corregirlos si algún portal no informa un dato.</p></div><button id="focusLinks" class="secondary" type="button">+ Agregar más links</button></div>
       <div id="comparables"></div>
     </div>
     <div class="actions between"><button class="secondary" data-back="1">← Volver</button><button data-next="3">Revisar valor →</button></div>
@@ -130,11 +143,11 @@
     <div class="comp-body">
       <div class="comp-photo-wrap">
         <div class="comp-photo placeholder">Sin foto</div>
-        <label class="button secondary small">Agregar foto<input type="file" accept="image/*" data-photo hidden></label>
+        <label class="button secondary small">Reemplazar foto<input type="file" accept="image/*" data-photo hidden></label>
       </div>
       <div class="grid cols-4 comp-fields">
-        <div class="field span-2"><label>Dirección / referencia *</label><input data-comp="address" placeholder="Ej. Riobamba 1514"></div>
-        <div class="field span-2"><label>Link de publicación</label><input data-comp="link" type="url" placeholder="https://..."></div>
+        <div class="field span-2"><label>Dirección / referencia</label><input data-comp="address" placeholder="Se completa automáticamente"></div>
+        <div class="field span-2"><label>Link de publicación</label><input data-comp="link" type="url" readonly></div>
         <div class="field"><label>Tipología</label><input data-comp="type" placeholder="Casa / PH / Depto"></div>
         <div class="field"><label>Estado publicación</label><select data-comp="status"><option>Publicado</option><option>Reservado</option><option>Vendido</option><option>Referencia directa</option></select></div>
         <div class="field"><label>Precio USD *</label><input data-comp="price" type="number" min="0" step="1000"></div>
@@ -183,8 +196,137 @@ $('#subjectPhotos').onchange=async e=>{for(const f of [...e.target.files].slice(
 function renderSubjectGallery(){let g=$('#subjectGallery');if(!state.subject.photos.length){g.innerHTML='<div class="empty-state">Todavía no agregaste fotos o planos.</div>';return}g.innerHTML=state.subject.photos.map((p,i)=>`<div class="photo-tile"><img src="${p.data}" alt="Foto ${i+1}"><div class="photo-actions"><button data-move="-1" data-i="${i}" ${i===0?'disabled':''}>←</button><button data-move="1" data-i="${i}" ${i===state.subject.photos.length-1?'disabled':''}>→</button><button data-delphoto="${i}">Eliminar</button></div></div>`).join('');g.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{let i=+b.dataset.i,j=i+(+b.dataset.move);[state.subject.photos[i],state.subject.photos[j]]=[state.subject.photos[j],state.subject.photos[i]];renderSubjectGallery()});g.querySelectorAll('[data-delphoto]').forEach(b=>b.onclick=()=>{state.subject.photos.splice(+b.dataset.delphoto,1);renderSubjectGallery()})}
 
 function addComparable(data={}){state.comparables.push({id:uid(),enabled:true,address:'',link:'',type:'',status:'Publicado',price:'',covered:'',total:'',land:'',bedrooms:'',bathrooms:'',adjustment:0,weight:.65,notes:'',photo:'',...data});renderComparables();saveLight()}
-$('#addComparable').onclick=()=>addComparable();
-function renderComparables(){let host=$('#comparables');if(!state.comparables.length){host.innerHTML='<div class="empty-state">Agregá al menos 2 o 3 comparables. Podés usar referencias sin link.</div>';return}host.innerHTML='';state.comparables.forEach((c,i)=>{let node=$('#comparableTemplate').content.firstElementChild.cloneNode(true);node.dataset.id=c.id;node.querySelector('.comp-number').textContent=`Comparable ${i+1}`;let photo=node.querySelector('.comp-photo');if(c.photo){photo.outerHTML=`<img class="comp-photo" src="${c.photo}" alt="Comparable ${i+1}">`}$$( '[data-comp]' ).forEach(()=>{});node.querySelectorAll('[data-comp]').forEach(el=>{let k=el.dataset.comp;if(el.type==='checkbox')el.checked=!!c[k];else el.value=c[k]??'';el.oninput=()=>{c[k]=el.type==='checkbox'?el.checked:el.value;saveLight()}});node.querySelector('[data-photo]').onchange=async e=>{let f=e.target.files[0];if(f){c.photo=await fileToData(f,1200,.8);renderComparables()}};node.querySelector('.remove-comp').onclick=()=>{state.comparables=state.comparables.filter(x=>x.id!==c.id);renderComparables();saveLight()};host.append(node)})}
+
+function safeUrl(v){try{let u=new URL(String(v||'').trim());return /^https?:$/.test(u.protocol)?u.href:''}catch{return ''}}
+function decimal(v){let s=String(v??'').replace(/\s/g,'').replace(/[^\d.,-]/g,'');if(!s)return 0;if(/^\d{1,3}([.,]\d{3})+$/.test(s))return Number(s.replace(/[.,]/g,''));if(s.includes(',')&&s.includes('.'))s=s.lastIndexOf(',')>s.lastIndexOf('.')?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');else s=s.replace(',','.');let n=Number(s);return Number.isFinite(n)?n:0}
+function firstNumber(text,patterns){for(const re of patterns){let m=String(text||'').match(re);if(m){let n=decimal(m[1]);if(n>0)return n}}return 0}
+function normalizeTextDoc(doc){
+  let root=(doc.querySelector('main')||doc.body||doc.documentElement).cloneNode(true);
+  root.querySelectorAll('script,style,nav,footer,aside,[hidden]').forEach(e=>e.remove());
+  root.querySelectorAll('br,p,div,li,td,dd,dt,section').forEach(e=>e.appendChild(doc.createTextNode(' ')));
+  return (root.textContent||'').replace(/\s+/g,' ').trim()
+}
+function listingImages(doc,url){
+  let out=[];
+  const push=v=>{if(!v)return;try{let u=new URL(typeof v==='string'?v:(v.contentUrl||v.url||''),url).href;if(/^https?:/.test(u)&&!out.includes(u))out.push(u)}catch{}};
+  doc.querySelectorAll('meta[property="og:image"],meta[property="og:image:secure_url"]').forEach(e=>push(e.content));
+  for(const el of doc.querySelectorAll('script[type="application/ld+json"]'))try{
+    const walk=x=>{if(Array.isArray(x))x.forEach(walk);else if(x&&typeof x==='object'){if(x.image)[].concat(x.image).forEach(push);if(x['@graph'])walk(x['@graph']);if(x.mainEntity)walk(x.mainEntity);Object.values(x).forEach(v=>{if(v&&typeof v==='object'&&(v!==x.image&&v!==x['@graph']&&v!==x.mainEntity))walk(v)})}};
+    walk(JSON.parse(el.textContent))
+  }catch{}
+  return out.slice(0,8)
+}
+function parseComparableHtml(html,url){
+  const doc=new DOMParser().parseFromString(html,'text/html');
+  const title=doc.querySelector('meta[property="og:title"]')?.content||doc.title||'';
+  const desc=doc.querySelector('meta[property="og:description"]')?.content||'';
+  const body=normalizeTextDoc(doc);
+  const all=(title+' '+desc+' '+body).replace(/\s+/g,' ');
+  let c={link:url,status:'Publicado',adjustment:0,weight:.65,notes:'Lectura automática desde la publicación. Revisar los datos antes de emitir el ACM.'};
+  const put=(k,v)=>{if(v!==undefined&&v!==null&&String(v).trim()!==''&&(c[k]===undefined||c[k]===''))c[k]=String(v)};
+  let images=listingImages(doc,url); if(images.length) c.photo=images[0];
+
+  // JSON-LD / datos estructurados
+  let objects=[];
+  for(const el of doc.querySelectorAll('script[type="application/ld+json"]'))try{
+    const walk=x=>{if(Array.isArray(x))x.forEach(walk);else if(x&&typeof x==='object'){objects.push(x);Object.values(x).forEach(walk)}};
+    walk(JSON.parse(el.textContent))
+  }catch{}
+  for(const x of objects){
+    if(x.address){
+      if(typeof x.address==='string') put('address',x.address);
+      else {put('address',x.address.streetAddress); if(!c.address&&x.address.addressLocality) put('address',x.address.addressLocality)}
+    }
+    if(x.priceCurrency==='USD'&&decimal(x.price)>0) put('price',decimal(x.price));
+    if(x.offers){
+      const offers=Array.isArray(x.offers)?x.offers:[x.offers];
+      for(const o of offers) if((o.priceCurrency==='USD'||/USD/i.test(String(o.priceCurrency||'')))&&decimal(o.price)>0) put('price',decimal(o.price))
+    }
+    if(x.floorSize&&decimal(x.floorSize.value)>0) put('covered',decimal(x.floorSize.value));
+    if(x.numberOfBedrooms!=null) put('bedrooms',x.numberOfBedrooms);
+    if(x.numberOfBathroomsTotal!=null) put('bathrooms',x.numberOfBathroomsTotal);
+    let typ=String(x['@type']||'');
+    if(/Apartment/i.test(typ))put('type','Departamento'); else if(/House|SingleFamilyResidence|Residence/i.test(typ))put('type','Casa');
+  }
+
+  // ficha.info: clases específicas
+  const byClass=key=>doc.querySelector('[class*="'+key+'"]')?.textContent.trim()||'';
+  if(new URL(url).hostname.replace(/^www\./,'')==='ficha.info'){
+    let p=byClass('priceProperty_price__').match(/(?:USD|U\$S|US\$)\s*([\d.,]+)/i); if(p)put('price',decimal(p[1]));
+    let addr=byClass('fichaInfo_title__'); if(addr)put('address',addr);
+    const attrs=[...doc.querySelectorAll('[class*="fichaInfo_atrubutesItem__"]')].map(e=>e.textContent.trim());
+    for(const t of attrs){
+      let m=t.match(/^([\d.,]+)\s*m[²2]\s*cubiert[ao]s?$/i); if(m)put('covered',decimal(m[1]));
+      m=t.match(/^([\d.,]+)\s*m[²2]\s*totales?$/i); if(m)put('total',decimal(m[1]));
+      m=t.match(/^([\d.,]+)\s*m[²2]\s*terreno$/i); if(m)put('land',decimal(m[1]));
+      m=t.match(/^(\d+)\s*dormitorios?$/i); if(m)put('bedrooms',m[1]);
+      m=t.match(/^(\d+)\s*baños?$/i); if(m)put('bathrooms',m[1]);
+    }
+    let typ=byClass('fichaInfo_statusContainer__'); if(/departamento/i.test(typ))put('type','Departamento');else if(/\bcasa\b/i.test(typ))put('type','Casa');else if(/\bph\b/i.test(typ))put('type','PH');
+  }
+
+  // Texto general
+  if(!c.price)c.price=firstNumber(all,[/(?:USD|U\$S|US\$|U\$D)\s*([\d.,]+)/i,/\bprecio\s*[:\-]?\s*(?:USD|U\$S)?\s*([\d.,]+)/i])||'';
+  if(!c.covered)c.covered=firstNumber(all,[
+    /(?:superficie\s+cubierta|sup\.?\s*cubierta|m2\s*cubiertos?)\s*[:\-]?\s*([\d.,]+)/i,
+    /([\d.,]+)\s*m[²2]\s*cubiert[ao]s?/i,
+    /cubiert[ao]s?\s*[:\-]?\s*([\d.,]+)\s*m[²2]/i
+  ])||'';
+  if(!c.total)c.total=firstNumber(all,[/(?:superficie\s+total|sup\.?\s*total)\s*[:\-]?\s*([\d.,]+)/i,/([\d.,]+)\s*m[²2]\s*totales?/i])||'';
+  if(!c.land)c.land=firstNumber(all,[/(?:superficie\s+(?:de\s+)?terreno|terreno)\s*[:\-]?\s*([\d.,]+)/i,/([\d.,]+)\s*m[²2]\s*(?:de\s+)?terreno/i])||'';
+  if(!c.bedrooms){let m=all.match(/\b(\d+)\s*dormitorios?\b/i);if(m)c.bedrooms=m[1]}
+  if(!c.bathrooms){let m=all.match(/\b(\d+)\s*baños?\b/i);if(m)c.bathrooms=m[1]}
+  if(!c.type){
+    if(/\bph\b/i.test(all))c.type='PH';
+    else if(/\bdepartamento\b|\bdepto\b/i.test(all))c.type='Departamento';
+    else if(/\bcasa\b/i.test(all))c.type='Casa';
+    else if(/\bterreno\b|\blote\b/i.test(all))c.type='Terreno';
+    else if(/\blocal\b/i.test(all))c.type='Local comercial';
+  }
+  if(!c.address){
+    let m=title.match(/(?:en|ubicado en|venta)\s+([A-ZÁÉÍÓÚÑ][\p{L} .'-]{2,40}\s+\d{2,5})(?=\s*[,|–-]|$)/u)
+      || all.match(/\b([A-ZÁÉÍÓÚÑ][\p{L} .'-]{2,35}\s+\d{2,5})\b/u);
+    if(m)c.address=m[1].trim()
+  }
+  if(!c.address)c.address=title.replace(/\s*[-|].*$/,'').trim()||'Dirección no recuperada';
+  if(!c.notes||c.notes.startsWith('Lectura automática')){
+    c.notes='Lectura automática desde '+new URL(url).hostname.replace(/^www\./,'')+'. '
+      +(c.price&&c.covered?'Precio y superficie cubiertos recuperados.':'Revisar: el portal no expuso todos los datos necesarios.');
+  }
+  return c
+}
+async function importComparableUrls(){
+  const box=$('#comparableLinks'),status=$('#linkImportStatus');
+  let urls=[...new Set(box.value.split(/\s+/).map(safeUrl).filter(Boolean))];
+  if(!urls.length){status.textContent='Pegá al menos un link válido.';return}
+  const button=$('#importComparableLinks');button.disabled=true;
+  let ok=0,partial=0,dup=0;
+  try{
+    for(const url of urls){
+      if(state.comparables.some(c=>c.link===url)){dup++;continue}
+      status.textContent=`Leyendo ${ok+partial+dup+1} de ${urls.length}: ${url}`;
+      try{
+        const r=await fetch('/api/read?url='+encodeURIComponent(url),{signal:AbortSignal.timeout(18000)});
+        if(!r.ok)throw Error((await r.text()).slice(0,180)||('HTTP '+r.status));
+        const data=await r.json();
+        const c=parseComparableHtml(data.html,url);
+        addComparable(c);
+        if(num(c.price)>0&&num(c.covered)>0)ok++; else partial++;
+      }catch(e){
+        addComparable({link:url,address:'Lectura pendiente',notes:'No se pudo leer automáticamente esta publicación: '+(e.message||'bloqueo del portal')});
+        partial++;
+      }
+    }
+    box.value='';
+    status.textContent=`${ok} comparables completos · ${partial} requieren revisión${dup?' · '+dup+' links repetidos omitidos':''}. Podés pegar más links cuando quieras.`;
+    renderComparables();saveLight();
+  }finally{button.disabled=false}
+}
+$('#importComparableLinks').onclick=importComparableUrls;
+$('#clearComparableLinks').onclick=()=>{$('#comparableLinks').value='';$('#linkImportStatus').textContent=''};
+$('#focusLinks').onclick=()=>{$('#comparableLinks').focus();$('#comparableLinks').scrollIntoView({behavior:'smooth',block:'center'})};
+
+function renderComparables(){let host=$('#comparables');if(!state.comparables.length){host.innerHTML='<div class="empty-state">Pegá uno o más links arriba para incorporar comparables automáticamente.</div>';return}host.innerHTML='';state.comparables.forEach((c,i)=>{let node=$('#comparableTemplate').content.firstElementChild.cloneNode(true);node.dataset.id=c.id;node.querySelector('.comp-number').textContent=`Comparable ${i+1}`;let photo=node.querySelector('.comp-photo');if(c.photo){photo.outerHTML=`<img class="comp-photo" src="${c.photo}" alt="Comparable ${i+1}">`}$$( '[data-comp]' ).forEach(()=>{});node.querySelectorAll('[data-comp]').forEach(el=>{let k=el.dataset.comp;if(el.type==='checkbox')el.checked=!!c[k];else el.value=c[k]??'';el.oninput=()=>{c[k]=el.type==='checkbox'?el.checked:el.value;saveLight()}});node.querySelector('[data-photo]').onchange=async e=>{let f=e.target.files[0];if(f){c.photo=await fileToData(f,1200,.8);renderComparables()}};node.querySelector('.remove-comp').onclick=()=>{state.comparables=state.comparables.filter(x=>x.id!==c.id);renderComparables();saveLight()};host.append(node)})}
 
 function addExtra(data={}){state.extras.push({id:uid(),label:'',amount:'',...data});renderExtras();refreshAnalysis()}
 $('#addExtra').onclick=()=>addExtra();
@@ -228,7 +370,7 @@ function saveLight(){try{let clone=structuredClone(state);clone.subject.photos=[
 function loadLight(){try{let x=JSON.parse(localStorage.getItem('lmAcmPresentedDraft'));if(x?.subject)state={...freshState(),...x,subject:{...freshState().subject,...x.subject},analysis:{...freshState().analysis,...x.analysis}}}catch{}}
 function hydrate(){bindSubject();renderSubjectGallery();renderComparables();renderExtras();syncAnalysisInputs()}
 
-loadLight();hydrate();if(!state.comparables.length){addComparable();addComparable()}syncAnalysisInputs();
+loadLight();hydrate();syncAnalysisInputs();
 
 </script>
 </body>
