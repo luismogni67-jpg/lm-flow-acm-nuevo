@@ -303,7 +303,7 @@ async function importComparableUrls(){
   let ok=0,partial=0,dup=0;
   try{
     for(const url of urls){
-      if(state.comparables.some(c=>c.link===url)){dup++;continue}
+      const existing=state.comparables.find(c=>c.link===url);
       status.textContent=`Leyendo ${ok+partial+dup+1} de ${urls.length}: ${url}`;
       try{
         const r=await fetch('/api/read?url='+encodeURIComponent(url),{signal:AbortSignal.timeout(18000)});
@@ -320,15 +320,26 @@ async function importComparableUrls(){
         c.covered=num(c.covered)||'';
         c.total=num(c.total)||'';
         c.land=num(c.land)||'';
-        addComparable(c);
+        if(existing){
+          Object.assign(existing,c,{id:existing.id,enabled:true,link:url});
+          dup++;
+          renderComparables();saveLight();
+        }else{
+          addComparable(c);
+        }
         if(num(c.price)>0&&num(c.covered)>0)ok++; else partial++;
       }catch(e){
-        addComparable({link:url,address:'Lectura pendiente',notes:'No se pudo leer automáticamente esta publicación: '+(e.message||'bloqueo del portal')});
+        if(existing){
+          existing.notes='No se pudo releer automáticamente esta publicación: '+(e.message||'bloqueo del portal');
+          renderComparables();saveLight();
+        }else{
+          addComparable({link:url,address:'Lectura pendiente',notes:'No se pudo leer automáticamente esta publicación: '+(e.message||'bloqueo del portal')});
+        }
         partial++;
       }
     }
     box.value='';
-    status.textContent=`${ok} comparables completos · ${partial} requieren revisión${dup?' · '+dup+' links repetidos omitidos':''}. Podés pegar más links cuando quieras.`;
+    status.textContent=`${ok} comparables completos con precio + m² · ${partial} requieren revisión${dup?' · '+dup+' links existentes actualizados':''}. Podés pegar más links cuando quieras.`;
     renderComparables();saveLight();
   }finally{button.disabled=false}
 }
